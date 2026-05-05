@@ -1,0 +1,55 @@
+TEMA 3 — Antrenarea modelelor și optimizarea hiperparametrilor
+Moneda utilizată: THB — Bahtul Thailandez
+
+Prompt utilizat pentru agent:
+Se cere elaborarea unui plan pentru optimizarea hiperparametrilor modelelor selectate. Ideile de bază se regăsesc în secțiunea „Variante de model final” din fișierul idei_de_imbunatatire.md. Trebuie propuse două abordări: una cu Optuna și una cu GridSearch. Înainte de execuție se solicită confirmarea.
+
+Plan propus de agent:
+Varianta A — Optuna:
+-Definirea metricilor de evaluare: MAE, RMSE, MAPE.
+-Selectarea modelelor candidate (RandomForest, modele liniare etc.).
+-Definirea spațiilor de hiperparametri pentru fiecare model.
+-Optimizare cu Optuna folosind TimeSeriesSplit.
+-Salvarea celor mai buni parametri, scoruri și predicții.
+-Compararea modelelor optimizate.
+-Construirea unui ensemble pe baza celor mai bune modele.
+-Selectarea modelului final.
+
+Varianta B — GridSearch:
+-Definirea unei grile reduse de hiperparametri.
+-Aplicarea GridSearchCV cu TimeSeriesSplit.
+-Evaluarea cu MAE, RMSE, MAPE.
+-Selectarea celui mai bun model.
+-Opțional, testarea unor ensemble-uri simple.
+-Salvarea modelului final.
+
+Obținerea datelor:
+-Datele pentru moneda THB au fost încărcate din fișierul thb.csv, care conține istoricul cursului valutar și a fost utilizat pentru antrenarea modelelor.
+
+Implementare:
+S-a utilizat Python cu bibliotecile pandas, numpy, scikit-learn și joblib.
+Pași:
+1.Încărcarea fișierului thb.csv.
+2.Conversia coloanei de dată în datetime.
+3.Sortarea cronologică a datelor.
+4.Crearea de feature-uri: lag_1, lag_2, lag_3, rolling_mean_7, rolling_mean_14, ziua săptămânii, luna.
+5.Împărțirea datelor în train și test.
+6.Antrenarea modelului RandomForestRegressor.
+7.Optimizarea hiperparametrilor cu GridSearchCV.
+8.Evaluarea modelului folosind MAE, RMSE, MAPE.
+9.Salvarea modelului final în model_final_thb.pkl.
+
+Rezultate GridSearch:
+
+n_estimators: 100
+max_depth: 5
+min_samples_split: 5
+
+Rezultate pe test:
+MAE =  0.00037260804973029374 (valoare rulare)
+RMSE =  0.0004735668071391435 (valoare rulare)
+MAPE = 0.002764872958344995 (valoare rulare)
+Modelul final a fost salvat în model_final_thb.pkl.
+
+Concluzii:
+Modelul RandomForestRegressor optimizat cu GridSearchCV oferă rezultate bune pentru predicția cursului THB. Feature engineering-ul și validarea temporală contribuie la îmbunătățirea performanței. Pentru viitor se recomandă utilizarea Optuna, modele LSTM și ensemble-uri mai complexe, păstrând aceeași abordare metodologică.
